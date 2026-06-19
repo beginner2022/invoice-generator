@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>
+Free Invoice Generator - Create & Download Professional Invoices
+</title>
+
+<meta
+name="description"
+content="Create professional invoices online for free and download as PDF.">
+  <meta
+name="keywords"
+content="invoice generator, free invoice generator, invoice maker, invoice template, online invoice creator">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+color:#222;
+}
+
+header{
+background:#2563eb;
+color:white;
+text-align:center;
+padding:40px 20px;
+}
+
+header h1{
+font-size:2.2rem;
+margin-bottom:10px;
+}
+
+header p{
+opacity:.9;
+}
+
+main{
+max-width:900px;
+margin:30px auto;
+padding:0 20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 15px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+
+.card h2{
+margin-bottom:15px;
+color:#0f172a;
+}
+
+input{
+width:100%;
+padding:12px;
+border:1px solid #d1d5db;
+border-radius:8px;
+margin-bottom:15px;
+font-size:15px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+margin-right:10px;
+}
+
+#previewBtn{
+background:#2563eb;
+color:white;
+}
+
+#previewBtn:hover{
+background:#1d4ed8;
+}
+
+#downloadBtn{
+background:#16a34a;
+color:white;
+}
+
+#downloadBtn:hover{
+background:#15803d;
+}
+
+#invoicePreview{
+background:#fafafa;
+border:1px solid #ddd;
+padding:20px;
+border-radius:10px;
+line-height:1.8;
+min-height:200px;
+}
+
+.invoice-title{
+font-size:28px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+color:#16a34a;
+margin-top:15px;
+}
+
+@media(max-width:768px){
+
+header h1{
+font-size:1.8rem;
+}
+
+button{
+width:100%;
+margin-bottom:10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+Free Invoice Generator
+</h1>
+
+<p>
+Create & Download Professional Invoices
+</p>
+
+</header>
+
+<main>
+
+<section class="card">
+
+<h2>Business Details</h2>
+
+<input
+type="text"
+id="businessName"
+placeholder="Business Name">
+
+<input
+type="text"
+id="businessAddress"
+placeholder="Business Address">
+
+</section>
+
+<section class="card">
+
+<h2>Client Details</h2>
+
+<input
+type="text"
+id="clientName"
+placeholder="Client Name">
+
+<input
+type="text"
+id="clientAddress"
+placeholder="Client Address">
+
+</section>
+
+<section class="card">
+
+<h2>Invoice Item</h2>
+
+<input
+type="text"
+id="itemName"
+placeholder="Service/Product">
+
+<input
+type="number"
+id="itemAmount"
+placeholder="Amount">
+
+</section>
+
+<section class="card">
+
+<h2>Invoice Details</h2>
+
+<input
+type="text"
+id="invoiceNumber"
+placeholder="Invoice Number">
+
+<input
+type="date"
+id="invoiceDate">
+
+</section>
+
+<section class="card">
+
+<button id="previewBtn">
+Preview Invoice
+</button>
+
+<button id="downloadBtn">
+Download PDF
+</button>
+
+</section>
+
+<section
+class="card"
+id="previewArea">
+
+<h2>Invoice Preview</h2>
+
+<div id="invoicePreview">
+
+Invoice preview will appear here
+
+</div>
+
+</section>
+
+</main>
+
+<script>
+
+const previewBtn =
+document.getElementById("previewBtn");
+
+const downloadBtn =
+document.getElementById("downloadBtn");
+
+const preview =
+document.getElementById("invoicePreview");
+
+/* =========================
+   PREVIEW INVOICE
+========================= */
+
+previewBtn.addEventListener("click",()=>{
+
+const businessName =
+document.getElementById("businessName").value;
+
+const businessAddress =
+document.getElementById("businessAddress").value;
+
+const clientName =
+document.getElementById("clientName").value;
+
+const clientAddress =
+document.getElementById("clientAddress").value;
+
+const itemName =
+document.getElementById("itemName").value;
+
+const itemAmount =
+document.getElementById("itemAmount").value;
+
+const invoiceNumber =
+document.getElementById("invoiceNumber").value;
+
+const invoiceDate =
+document.getElementById("invoiceDate").value;
+
+preview.innerHTML =
+
+`
+<div class="invoice-title">
+INVOICE
+</div>
+
+<p>
+<strong>Invoice #:</strong>
+${invoiceNumber}
+</p>
+
+<p>
+<strong>Date:</strong>
+${invoiceDate}
+</p>
+
+<hr><br>
+
+<p>
+<strong>From:</strong><br>
+${businessName}<br>
+${businessAddress}
+</p>
+
+<br>
+
+<p>
+<strong>To:</strong><br>
+${clientName}<br>
+${clientAddress}
+</p>
+
+<br>
+
+<p>
+<strong>Item:</strong>
+${itemName}
+</p>
+
+<p>
+<strong>Amount:</strong>
+₹${itemAmount}
+</p>
+
+<div class="total">
+Total: ₹${itemAmount}
+</div>
+
+`;
+
+});
+
+/* =========================
+   DOWNLOAD PDF
+========================= */
+
+downloadBtn.addEventListener("click",()=>{
+
+const businessName =
+document.getElementById("businessName").value;
+
+const businessAddress =
+document.getElementById("businessAddress").value;
+
+const clientName =
+document.getElementById("clientName").value;
+
+const clientAddress =
+document.getElementById("clientAddress").value;
+
+const itemName =
+document.getElementById("itemName").value;
+
+const itemAmount =
+document.getElementById("itemAmount").value;
+
+const invoiceNumber =
+document.getElementById("invoiceNumber").value;
+
+const invoiceDate =
+document.getElementById("invoiceDate").value;
+
+const { jsPDF } =
+window.jspdf;
+
+const doc =
+new jsPDF();
+
+doc.setFontSize(22);
+
+doc.text(
+"INVOICE",
+20,
+20
+);
+
+doc.setFontSize(12);
+
+doc.text(
+`Invoice #: ${invoiceNumber}`,
+20,
+35
+);
+
+doc.text(
+`Date: ${invoiceDate}`,
+20,
+45
+);
+
+doc.text(
+"FROM:",
+20,
+65
+);
+
+doc.text(
+businessName || "",
+20,
+75
+);
+
+doc.text(
+businessAddress || "",
+20,
+85
+);
+
+doc.text(
+"TO:",
+20,
+110
+);
+
+doc.text(
+clientName || "",
+20,
+120
+);
+
+doc.text(
+clientAddress || "",
+20,
+130
+);
+
+doc.text(
+"ITEM:",
+20,
+155
+);
+
+doc.text(
+itemName || "",
+20,
+165
+);
+
+doc.text(
+`Amount: ₹${itemAmount}`,
+20,
+180
+);
+
+doc.setFontSize(16);
+
+doc.text(
+`TOTAL: ₹${itemAmount}`,
+20,
+210
+);
+
+doc.save(
+`invoice-${invoiceNumber || "001"}.pdf`
+);
+
+});
+
+</script>
+
+</body>
+
+</html>
